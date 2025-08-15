@@ -1,0 +1,213 @@
+/*
+ * Estilos principales para el portafolio de Matías Rodríguez Vásquez.
+ * El diseño utiliza una paleta oscura con acentos verdes para crear
+ * un aspecto moderno y profesional. Está diseñado para ser responsivo
+ * y adaptarse a distintas resoluciones de pantalla.
+ */
+
+/* Variables de color para reutilización */
+:root {
+    --primary-color: #0a192f;      /* Fondo principal oscuro */
+    --secondary-color: #64ffda;    /* Color de acento verde azulado */
+    --light-color: #112240;        /* Fondo claro para tarjetas */
+    --text-color: #ccd6f6;         /* Color de texto principal */
+    --muted-text: #8892b0;         /* Color de texto secundario */
+}
+
+/* Configuración global */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--primary-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Navegación fija en la parte superior */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(10, 25, 47, 0.9);
+    padding: 10px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+    color: var(--secondary-color);
+}
+
+/* Sección Hero (introducción) */
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+    padding: 120px 50px 60px; /* deja espacio para la barra superior */
+    background: var(--light-color);
+}
+
+.hero-text {
+    flex: 1 1 400px;
+    max-width: 600px;
+}
+
+.hero-text h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--secondary-color);
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    max-width: 500px;
+}
+
+.hero-image {
+    flex: 1 1 300px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.hero-image img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--secondary-color);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Secciones generales */
+section {
+    padding: 100px 50px;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: var(--secondary-color);
+    position: relative;
+}
+
+section h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--secondary-color);
+    margin: 10px auto 0;
+}
+
+/* Sobre mí y hobbies */
+.about p,
+.hobbies p {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--muted-text);
+}
+
+/* Hobbies específico */
+.hobbies {
+    background: var(--light-color);
+}
+
+/* Grillas de habilidades y proyectos */
+.skills-grid,
+.projects-grid {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+/* Tarjetas de habilidades y proyectos */
+.skill,
+.project {
+    background: var(--light-color);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+}
+
+.skill:hover,
+.project:hover {
+    transform: translateY(-5px);
+}
+
+.skill h3,
+.project h3 {
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+}
+
+.skill p,
+.project p {
+    color: var(--muted-text);
+    font-size: 0.95rem;
+}
+
+/* Pie de página */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--light-color);
+}
+
+footer p {
+    color: var(--muted-text);
+    font-size: 0.85rem;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        padding: 140px 30px 60px;
+        text-align: center;
+    }
+    .hero-image img {
+        width: 220px;
+        height: 220px;
+    }
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+    .nav-links {
+        gap: 15px;
+    }
+}
